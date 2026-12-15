@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipment Tracking + Alerts — Logistics Automation Demo</title>
+<meta name="description" content="Sea and land shipment tracking automation: live status timeline, delay-risk alerts, and ready-to-send customer updates in English and Arabic.">
+<style>
+:root{--bg:#06110c;--bg2:#0a1d13;--panel:#0d2417;--panel2:#102c1c;--line:#1e4630;--text:#eef7f0;--muted:#a9c4b2;--accent:#2ee06f;--gold:#f4c95d;--red:#ff6b6b;--orange:#ffb454;--blue:#63c7ff;--radius:18px}
+*{box-sizing:border-box}body{margin:0;color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(46,224,111,.20),transparent 60%),radial-gradient(700px 420px at -10% 20%,rgba(99,199,255,.10),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2));min-height:100vh}
+a{color:var(--accent)}.wrap{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:28px 0 54px}
+header{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.76rem}
+h1{font-size:clamp(2rem,5vw,4rem);line-height:.98;margin:8px 0 12px}h1 span{color:var(--accent)}.lead{color:var(--muted);line-height:1.65;max-width:760px;margin:0}
+.badge{background:rgba(46,224,111,.12);border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-weight:700;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}.step{background:rgba(13,36,23,.86);border:1px solid var(--line);border-radius:16px;padding:16px;opacity:.55;transition:.3s}.step.active{opacity:1;border-color:var(--accent);transform:translateY(-2px)}.step b{display:block;margin-bottom:5px}.step small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:18px}.card{background:rgba(13,36,23,.9);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+h2{margin:0 0 6px;font-size:1.25rem}.sub{color:var(--muted);margin:0 0 16px;line-height:1.5}
+label{display:block;font-size:.85rem;font-weight:700;margin:12px 0 6px;color:#dfffe9}
+input,select,textarea{width:100%;background:#07170f;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font:inherit}textarea{min-height:74px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.check{display:flex;gap:8px;align-items:center;background:#07170f;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:.9rem}.check input{width:auto}
+button{background:var(--accent);color:#04140a;border:0;border-radius:999px;padding:13px 20px;font-weight:900;cursor:pointer;font:inherit}button.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}button:active{transform:scale(.98)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.alert{border-radius:16px;padding:16px;border:1px solid var(--line);background:#07170f}.alert.high{border-color:var(--red);background:rgba(255,107,107,.10)}.alert.medium{border-color:var(--orange);background:rgba(255,180,84,.10)}.alert.low{border-color:var(--accent);background:rgba(46,224,111,.08)}
+.alert h3{margin:0 0 6px}.alert p{margin:0;color:var(--muted);line-height:1.55}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.meta div{background:#07170f;border:1px solid var(--line);border-radius:14px;padding:12px}.meta small{color:var(--muted);display:block}.meta b{font-size:1.05rem}
+.timeline{margin:18px 0 6px}.tl{display:flex;gap:12px;position:relative;padding:0 0 18px 4px}.tl:before{content:"";position:absolute;left:13px;top:24px;bottom:0;width:2px;background:var(--line)}.tl:last-child:before{display:none}
+.dot{flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:#07170f;z-index:1;margin-top:2px}.tl.done .dot{background:var(--accent);border-color:var(--accent)}.tl.current .dot{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 5px rgba(244,201,93,.15)}
+.tl b{display:block}.tl small{color:var(--muted)}.tl.todo{opacity:.5}
+.tabs{display:flex;gap:8px;margin:16px 0 10px}.tab{background:transparent;color:var(--muted);border:1px solid var(--line);padding:9px 16px}.tab.on{background:var(--accent);color:#04140a;border-color:var(--accent)}
+.output{white-space:pre-wrap;background:#07170f;border:1px solid var(--line);border-radius:14px;padding:16px;line-height:1.65;min-height:150px}.output[dir=rtl]{text-align:right}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}.stat{background:rgba(13,36,23,.9);border:1px solid var(--line);border-radius:16px;padding:16px}.stat b{font-size:1.7rem;display:block}.stat small{color:var(--muted)}
+.shipments{display:grid;gap:10px}.ship{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:12px;align-items:center;background:#07170f;border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;text-align:left;color:var(--text);width:100%}.ship:hover{border-color:var(--accent)}.ship small{color:var(--muted);display:block}
+.pill{border-radius:999px;padding:6px 11px;font-size:.8rem;font-weight:900;white-space:nowrap}.pill.high{background:rgba(255,107,107,.16);color:#ffb3b3}.pill.medium{background:rgba(255,180,84,.16);color:#ffd29b}.pill.low{background:rgba(46,224,111,.14);color:#9bf5ba}
+footer{color:var(--muted);margin-top:26px;line-height:1.6}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,1fr)}header{flex-direction:column}.ship{grid-template-columns:1fr auto}}
+@media(max-width:540px){.row,.checks{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <div class="eyebrow">Logistics workflow automation</div>
+    <h1>Shipment Tracking <span>+ Alerts</span></h1>
+    <p class="lead">Sea and land shipments in one place: container/truck status, ETA timeline, delay-risk alerts before the customer asks, and a ready-to-send update in English or Arabic.</p>
+  </div>
+  <div class="badge">🚢 Sea · 🚛 Land</div>
+</header>
+
+<section class="steps" aria-label="Automation workflow">
+  <div class="step" id="step1"><b>📦 Shipment captured</b><small>Container / truck + route</small></div>
+  <div class="step" id="step2"><b>🛰️ Status checked</b><small>Stage + current location</small></div>
+  <div class="step" id="step3"><b>⚠️ Delay risk scored</b><small>ETA, customs, weather, traffic</small></div>
+  <div class="step" id="step4"><b>💬 Customer updated</b><small>Email / WhatsApp EN + AR</small></div>
+</section>
+
+<div class="grid">
+<section class="card">
+  <h2>Shipment details</h2>
+  <p class="sub">Enter a sea or land shipment, then run the automation.</p>
+  <div class="row">
+    <div><label for="mode">Transport mode</label>
+      <select id="mode"><option value="sea">🚢 Sea freight</option><option value="land">🚛 Land freight</option></select></div>
+    <div><label for="ref" id="refLabel">Container number</label><input id="ref" value="MSKU-482910-7"></div>
+  </div>
+  <div class="row">
+    <div><label for="customer">Customer</label><input id="customer" value="Atlas Trading LLC"></div>
+    <div><label for="contact">Customer email / WhatsApp</label><input id="contact" value="ops@atlas-trading.example"></div>
+  </div>
+  <div class="row">
+    <div><label for="origin">Origin</label><input id="origin" value="Shanghai Port, China"></div>
+    <div><label for="destination">Destination</label><input id="destination" value="Casablanca Port, Morocco"></div>
+  </div>
+  <div class="row">
+    <div><label for="carrier">Carrier / shipping line</label><input id="carrier" value="Maersk"></div>
+    <div><label for="cargo">Cargo</label><input id="cargo" value="Solar panels · 40ft container"></div>
+  </div>
+  <div class="row">
+    <div><label for="etd">Departure date (ETD)</label><input id="etd" type="date"></div>
+    <div><label for="eta">Arrival date (ETA)</label><input id="eta" type="date"></div>
+  </div>
+  <div class="row">
+    <div><label for="status">Current status</label>
+      <select id="status">
+        <option value="0">Booking confirmed</option>
+        <option value="1">Loaded / picked up</option>
+        <option value="2">Departed</option>
+        <option value="3" selected>In transit</option>
+        <option value="4">Arrived at destination</option>
+        <option value="5">Customs clearance</option>
+        <option value="6">Out for delivery</option>
+        <option value="7">Delivered</option>
+      </select></div>
+    <div><label for="location">Current location</label><input id="location" value="Mediterranean Sea, near Malta"></div>
+  </div>
+  <div class="row">
+    <div><label for="delay">Known delay (hours)</label><input id="delay" type="number" min="0" value="36"></div>
+    <div><label for="weight">Weight (kg)</label><input id="weight" type="number" min="0" value="18400"></div>
+  </div>
+  <label>Risk factors</label>
+  <div class="checks">
+    <label class="check"><input type="checkbox" class="risk" value="Port / terminal congestion" data-points="18" checked> Port / terminal congestion</label>
+    <label class="check"><input type="checkbox" class="risk" value="Customs inspection" data-points="22"> Customs inspection</label>
+    <label class="check"><input type="checkbox" class="risk" value="Bad weather" data-points="15" checked> Bad weather</label>
+    <label class="check"><input type="checkbox" class="risk" value="Traffic / road closure" data-points="14"> Traffic / road closure</label>
+    <label class="check"><input type="checkbox" class="risk" value="Missing documents" data-points="25"> Missing documents</label>
+    <label class="check"><input type="checkbox" class="risk" value="Equipment / vessel issue" data-points="20"> Equipment / vessel issue</label>
+  </div>
+  <label for="notes">Internal notes</label>
+  <textarea id="notes">Customer needs delivery before month-end stock count.</textarea>
+  <div class="actions">
+    <button id="runBtn" type="button">▶ Run automation</button>
+    <button class="secondary" id="sampleBtn" type="button">Load sample shipments</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Tracking result</h2>
+  <p class="sub">Delay alert, timeline and customer update generated automatically.</p>
+  <div id="result">
+    <div class="alert low"><h3>Ready</h3><p>Run the automation to score delay risk and draft the customer update.</p></div>
+  </div>
+  <div class="tabs">
+    <button class="tab on" id="tabEn" type="button">English update</button>
+    <button class="tab" id="tabAr" type="button">تحديث بالعربية</button>
+  </div>
+  <div class="output" id="output">Customer update will appear here.</div>
+  <div class="actions">
+    <button class="secondary" id="copyBtn" type="button">Copy update</button>
+    <button class="secondary" id="csvBtn" type="button">Export shipments CSV</button>
+  </div>
+</section>
+</div>
+
+<section class="stats" id="stats"></section>
+
+<section class="card">
+  <h2>Operations dashboard</h2>
+  <p class="sub">Click a shipment to load it into the tracker. New runs are added automatically.</p>
+  <div class="shipments" id="shipments"></div>
+</section>
+
+<footer>Demo workflow for freight forwarders and transport companies. In production this connects to carrier tracking APIs, GPS/telematics, email/WhatsApp, and a CRM or TMS — so delay alerts go out before customers chase you.</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stages={
+ sea:["Booking confirmed","Container loaded","Departed origin port","In transit at sea","Arrived destination port","Customs clearance","Out for delivery","Delivered"],
+ land:["Booking confirmed","Pickup / loaded on truck","Departed origin","In transit on road","Arrived destination hub","Border / customs clearance","Out for delivery","Delivered"]
+};
+const landMap=[0,1,2,3,4,5,6,7];
+let shipments=[],current=null,lang="en";
+
+function fmtDate(v){if(!v)return"—";const d=new Date(v+"T12:00:00");return isNaN(d)?v:d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function daysTo(v){if(!v)return null;const now=new Date();now.setHours(12,0,0,0);return Math.round((new Date(v+"T12:00:00")-now)/864e5)}
+
+function scoreRisk(s){
+  if(s.status>=7)return{score:0,level:"low",label:"Delivered",reasons:["Shipment delivered"]};
+  let score=0;const reasons=[];
+  const d=daysTo(s.eta);
+  if(d!==null&&d<0){score+=45;reasons.push("ETA already passed by "+Math.abs(d)+" day(s)")}
+  else if(d!==null&&d<=2&&s.status<4){score+=28;reasons.push("ETA in "+d+" day(s) but shipment is not yet at destination")}
+  else if(d!==null&&d<=5&&s.status<3){score+=16;reasons.push("Tight schedule: ETA in "+d+" day(s)")}
+  if(s.delay>=72){score+=30;reasons.push("Known delay of "+s.delay+" hours")}
+  else if(s.delay>=24){score+=20;reasons.push("Known delay of "+s.delay+" hours")}
+  else if(s.delay>0){score+=10;reasons.push("Known delay of "+s.delay+" hours")}
+  s.risks.forEach(r=>{score+=r.points;reasons.push(r.name)});
+  if(s.status===5){score+=10;reasons.push("In customs clearance")}
+  score=Math.min(100,score);
+  const level=score>=60?"high":score>=30?"medium":"low";
+  const label=level==="high"?"🔴 High delay risk":level==="medium"?"🟠 Medium delay risk":"🟢 On track";
+  if(!reasons.length)reasons.push("No risk factors reported");
+  return{score,level,label,reasons};
+}
+function stageName(s){return s.mode==="sea"?stages.sea[s.status]:stages.land[landMap[s.status]]}
+function revisedEta(s){
+  if(!s.eta)return"—";const d=new Date(s.eta+"T12:00:00");d.setHours(d.getHours()+Number(s.delay||0));
+  return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+}
+function readForm(){
+  return{mode:$("mode").value,ref:$("ref").value.trim()||"—",customer:$("customer").value.trim()||"Customer",
+  contact:$("contact").value.trim(),origin:$("origin").value.trim(),destination:$("destination").value.trim(),
+  carrier:$("carrier").value.trim(),cargo:$("cargo").value.trim(),etd:$("etd").value,eta:$("eta").value,
+  status:Number($("status").value),location:$("location").value.trim(),delay:Number($("delay").value||0),
+  weight:Number($("weight").value||0),notes:$("notes").value.trim(),
+  risks:[...document.querySelectorAll(".risk:checked")].map(c=>({name:c.value,points:Number(c.dataset.points)}))};
+}
+function fillForm(s){
+  $("mode").value=s.mode;$("ref").value=s.ref;$("customer").value=s.customer;$("contact").value=s.contact||"";
+  $("origin").value=s.origin;$("destination").value=s.destination;$("carrier").value=s.carrier;$("cargo").value=s.cargo;
+  $("etd").value=s.etd;$("eta").value=s.eta;$("status").value=s.status;$("location").value=s.location;
+  $("delay").value=s.delay;$("weight").value=s.weight;$("notes").value=s.notes||"";
+  document.querySelectorAll(".risk").forEach(c=>c.checked=s.risks.some(r=>r.name===c.value));
+  syncMode();
+}
+function syncMode(){$("refLabel").textContent=$("mode").value==="sea"?"Container number":"Truck / plate number"}
+$("mode").addEventListener("change",syncMode);
+
+function updateText(s,r){
+  const modeWord=s.mode==="sea"?"sea shipment":"land shipment";
+  if(lang==="ar"){
+    return "مرحباً "+s.customer+"،\n\nتحديث بخصوص شحنتكم "+s.ref+" ("+(s.mode==="sea"?"شحن بحري":"شحن بري")+") من "+s.origin+" إلى "+s.destination+".\n\nالحالة الحالية: "+stageName(s)+"\nالموقع الحالي: "+(s.location||"—")+"\nالوصول المتوقع: "+revisedEta(s)+(s.delay>0?" (بعد تأخير متوقع قدره "+s.delay+" ساعة)":"")+"\n\n"+(r.level==="high"?"نعمل حالياً مع الناقل على تسريع الشحنة وسنوافيكم بتحديث جديد قريباً. نعتذر عن أي إزعاج.":r.level==="medium"?"نتابع الشحنة عن قرب وسنعلمكم فور حدوث أي تغيير في موعد الوصول.":"الشحنة تسير حسب الجدول المخطط له.")+"\n\nشكراً لثقتكم بنا.";
+  }
+  return "Hello "+s.customer+",\n\nUpdate on your "+modeWord+" "+s.ref+" from "+s.origin+" to "+s.destination+".\n\nCurrent status: "+stageName(s)+"\nCurrent location: "+(s.location||"—")+"\nExpected arrival: "+revisedEta(s)+(s.delay>0?" (including an expected delay of "+s.delay+" hours)":"")+"\nCarrier: "+(s.carrier||"—")+" · Cargo: "+(s.cargo||"—")+"\n\n"+(r.level==="high"?"We are actively working with the carrier to recover time and will send you a new update shortly. Sorry for the inconvenience.":r.level==="medium"?"We are monitoring this shipment closely and will inform you immediately if the arrival time changes.":"Your shipment is progressing on schedule.")+"\n\nThank you for shipping with us.";
+}
+function renderResult(s){
+  const r=scoreRisk(s);current={...s,risk:r};
+  const list=s.mode==="sea"?stages.sea:stages.land;
+  const cur=s.mode==="sea"?s.status:landMap[s.status];
+  const tl=list.map((name,i)=>{
+    const cls=i<cur?"done":i===cur?(s.status>=7?"done":"current"):"todo";
+    const note=i===cur?esc(s.location||"Current stage"):i<cur?"Completed":"Pending";
+    return '<div class="tl '+cls+'"><div class="dot"></div><div><b>'+esc(name)+'</b><small>'+note+'</small></div></div>';
+  }).join("");
+  $("result").innerHTML=
+    '<div class="alert '+r.level+'"><h3>'+r.label+' · '+r.score+'/100</h3><p>'+esc(r.reasons.join(" · "))+'</p></div>'+
+    '<div class="meta"><div><small>Shipment</small><b>'+esc(s.ref)+'</b></div>'+
+    '<div><small>Route</small><b>'+esc(s.origin)+' → '+esc(s.destination)+'</b></div>'+
+    '<div><small>Revised ETA</small><b>'+esc(revisedEta(s))+'</b></div>'+
+    '<div><small>Status</small><b>'+esc(stageName(s))+'</b></div>'+
+    '<div><small>Customer</small><b>'+esc(s.customer)+'</b></div>'+
+    '<div><small>Next action</small><b>'+(r.level==="high"?"Alert customer + escalate carrier":r.level==="medium"?"Monitor + update customer":"Send routine update")+'</b></div></div>'+
+    '<div class="timeline">'+tl+'</div>';
+  renderOutput();
+}
+function renderOutput(){
+  if(!current)return;
+  const out=$("output");out.textContent=updateText(current,current.risk);
+  out.dir=lang==="ar"?"rtl":"ltr";
+  $("tabEn").classList.toggle("on",lang==="en");$("tabAr").classList.toggle("on",lang==="ar");
+}
+$("tabEn").onclick=()=>{lang="en";renderOutput()};
+$("tabAr").onclick=()=>{lang="ar";renderOutput()};
+
+function renderDashboard(){
+  const risks=shipments.map(s=>scoreRisk(s));
+  const atRisk=risks.filter(r=>r.level==="high").length;
+  const inTransit=shipments.filter(s=>s.status>=2&&s.status<7).length;
+  const delivered=shipments.filter(s=>s.status>=7).length;
+  const avg=shipments.length?Math.round(shipments.reduce((a,s)=>a+s.delay,0)/shipments.length):0;
+  $("stats").innerHTML=[[shipments.length,"Total shipments"],[atRisk,"🔴 High risk"],[inTransit,"In transit"],[delivered,"Delivered"],[avg+"h","Avg. delay"]]
+    .map(x=>'<div class="stat"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join("");
+  $("shipments").innerHTML=shipments.map((s,i)=>{
+    const r=scoreRisk(s);
+    return '<button type="button" class="ship" data-i="'+i+'"><span><b>'+(s.mode==="sea"?"🚢 ":"🚛 ")+esc(s.ref)+'</b><small>'+esc(s.customer)+' · '+esc(s.cargo)+'</small></span>'+
+    '<span>'+esc(s.origin)+' → '+esc(s.destination)+'<small>'+esc(stageName(s))+'</small></span>'+
+    '<span>ETA '+esc(revisedEta(s))+'<small>'+esc(s.location||"")+'</small></span>'+
+    '<span class="pill '+r.level+'">'+r.score+'/100</span></button>';
+  }).join("")||'<p class="sub">No shipments yet.</p>';
+  document.querySelectorAll(".ship").forEach(b=>b.onclick=()=>{const s=shipments[Number(b.dataset.i)];fillForm(s);renderResult(s);window.scrollTo({top:0,behavior:"smooth"})});
+}
+function addShipment(s){
+  const i=shipments.findIndex(x=>x.ref===s.ref);
+  if(i>=0)shipments[i]=s;else shipments.unshift(s);
+  renderDashboard();
+}
+async function runAutomation(){
+  const s=readForm();
+  for(let i=1;i<=4;i++){$("step"+i).classList.remove("active")}
+  for(let i=1;i<=4;i++){$("step"+i).classList.add("active");if(navigator.vibrate)navigator.vibrate(15);await new Promise(r=>setTimeout(r,260))}
+  renderResult(s);addShipment(s);
+}
+$("runBtn").onclick=runAutomation;
+
+function iso(offset){const d=new Date();d.setDate(d.getDate()+offset);return d.toISOString().slice(0,10)}
+function samples(){
+  return[
+   {mode:"sea",ref:"MSKU-482910-7",customer:"Atlas Trading LLC",contact:"ops@atlas-trading.example",origin:"Shanghai Port, China",destination:"Casablanca Port, Morocco",carrier:"Maersk",cargo:"Solar panels · 40ft",etd:iso(-24),eta:iso(3),status:3,location:"Mediterranean Sea, near Malta",delay:36,weight:18400,notes:"",risks:[{name:"Port / terminal congestion",points:18},{name:"Bad weather",points:15}]},
+   {mode:"land",ref:"TRK-7712-MA",customer:"Sahara Foods",contact:"+212600000000",origin:"Agadir, Morocco",destination:"Dakar, Senegal",carrier:"TransAtlas",cargo:"Frozen fish · reefer",etd:iso(-4),eta:iso(1),status:3,location:"Nouakchott, Mauritania",delay:10,weight:22000,notes:"",risks:[{name:"Traffic / road closure",points:14}]},
+   {mode:"sea",ref:"TCLU-903455-2",customer:"Nord Import GmbH",contact:"logistics@nord.example",origin:"Rotterdam, Netherlands",destination:"Tangier Med, Morocco",carrier:"MSC",cargo:"Machinery parts · 20ft",etd:iso(-9),eta:iso(-2),status:5,location:"Tangier Med customs",delay:96,weight:12500,notes:"",risks:[{name:"Customs inspection",points:22},{name:"Missing documents",points:25}]},
+   {mode:"land",ref:"TRK-3310-ES",customer:"Iberia Retail Group",contact:"supply@iberia.example",origin:"Valencia, Spain",destination:"Casablanca, Morocco",carrier:"EuroTrans",cargo:"Textiles · curtain sider",etd:iso(-2),eta:iso(2),status:6,location:"Casablanca ring road",delay:0,weight:9800,notes:"",risks:[]},
+   {mode:"sea",ref:"CSNU-118204-9",customer:"Gulf Building Materials",contact:"import@gulf.example",origin:"Jebel Ali, UAE",destination:"Jeddah, Saudi Arabia",carrier:"CMA CGM",cargo:"Ceramic tiles · 40ft",etd:iso(-12),eta:iso(-1),status:7,location:"Delivered to warehouse",delay:0,weight:26000,notes:"",risks:[]}
+  ];
+}
+$("sampleBtn").onclick=()=>{shipments=samples();renderDashboard();fillForm(shipments[0]);renderResult(shipments[0])};
+
+$("copyBtn").onclick=async()=>{
+  const t=$("output").textContent;
+  try{await navigator.clipboard.writeText(t);$("copyBtn").textContent="Copied ✓"}
+  catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();$("copyBtn").textContent="Copied ✓"}
+  setTimeout(()=>$("copyBtn").textContent="Copy update",1600);
+};
+$("csvBtn").onclick=()=>{
+  const head=["mode","reference","customer","contact","origin","destination","carrier","cargo","etd","eta","revised_eta","status","location","delay_hours","risk_score","risk_level","weight_kg"];
+  const rows=shipments.map(s=>{const r=scoreRisk(s);return[s.mode,s.ref,s.customer,s.contact,s.origin,s.destination,s.carrier,s.cargo,s.etd,s.eta,revisedEta(s),stageName(s),s.location,s.delay,r.score,r.level,s.weight]});
+  const csv=[head,...rows].map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="shipment-tracking.csv";a.click();URL.revokeObjectURL(a.href);
+};
+
+$("etd").value=iso(-24);$("eta").value=iso(3);
+shipments=samples();renderDashboard();renderResult(readForm());
+</script>
+</body>
+</html>
