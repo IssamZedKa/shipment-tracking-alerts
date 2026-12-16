@@ -49,9 +49,28 @@ input[type="date"]{-webkit-appearance:none;appearance:none;width:100%!important;
 input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0;padding:0;min-width:0}
 input[type="date"]::-webkit-datetime-edit{display:block;min-width:0;padding:0}
 </style>
-</head>
+<style>
+/* i18n flag switcher */
+.langbar{display:flex;justify-content:flex-end;flex-wrap:wrap;max-width:100%;margin:0 0 14px}
+.lang{display:inline-flex;flex-wrap:wrap;justify-content:center;max-width:100%;gap:2px;border:1px solid #1e4630;border-radius:999px;padding:3px;background:rgba(10,29,19,.92)}
+.lang button{appearance:none;border:0;background:transparent;color:#a9c4b2;font:inherit;font-weight:800;font-size:.9rem;padding:7px 12px;margin:0;white-space:nowrap;border-radius:999px;cursor:pointer;line-height:1.2;width:auto}
+.lang button:hover{color:var(--accent,var(--green,#35d07f))}
+.lang button[aria-pressed="true"]{background:var(--accent,var(--green,#35d07f));color:#04140a}
+.lang button:focus-visible{outline:2px solid #f4c95d;outline-offset:2px}
+[dir="rtl"] body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+[dir="rtl"] .eyebrow,[dir="rtl"] .kpi .k,[dir="rtl"] label{letter-spacing:0}
+th,td{text-align:start}
+td:last-child{text-align:end}
+[dir="rtl"] .match{float:left}
+[dir="rtl"] .tl{padding:0 4px 18px 0}
+[dir="rtl"] .tl:before{left:auto;right:13px}
+[dir="rtl"] ul.reasons{padding-left:0;padding-right:18px}
+[dir="rtl"] input[type="number"],[dir="rtl"] input[type="date"]{direction:ltr;text-align:left}
+[dir="rtl"] .logo,[dir="rtl"] .price,[dir="rtl"] .total,[dir="rtl"] .kpi .v,[dir="rtl"] .stat b{direction:ltr;unicode-bidi:embed}
+@media(max-width:540px){.lang button{padding:6px 8px;font-size:.85rem}.langbar{justify-content:center}}
+</style></head>
 <body>
-<div class="wrap">
+<div class="wrap"><div class="langbar"><div class="lang" role="group" aria-label="Language"><button type="button" data-sitelang="en" aria-pressed="true" aria-label="English" title="English"><span aria-hidden="true">🇬🇧</span> English</button><button type="button" data-sitelang="fr" aria-pressed="false" aria-label="Français" title="Français"><span aria-hidden="true">🇫🇷</span> Français</button><button type="button" data-sitelang="ar" aria-pressed="false" aria-label="العربية" title="العربية"><span aria-hidden="true">🇸🇦</span> العربية</button></div></div>
 <header>
   <div>
     <div class="eyebrow">Logistics workflow automation</div>
@@ -191,7 +210,7 @@ function scoreRisk(s){
 function stageName(s){return s.mode==="sea"?stages.sea[s.status]:stages.land[landMap[s.status]]}
 function revisedEta(s){
   if(!s.eta)return"—";const d=new Date(s.eta+"T12:00:00");d.setHours(d.getHours()+Number(s.delay||0));
-  return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+  return d.toLocaleDateString(document.documentElement.lang==="fr"?"fr-FR":document.documentElement.lang==="ar"?"ar-MA-u-nu-latn":"en-GB",{day:"numeric",month:"short",year:"numeric"});
 }
 function readForm(){
   return{mode:$("mode").value,ref:$("ref").value.trim()||"—",customer:$("customer").value.trim()||"Customer",
@@ -305,6 +324,145 @@ $("csvBtn").onclick=()=>{
 
 $("etd").value=iso(-24);$("eta").value=iso(3);
 shipments=samples();renderDashboard();renderResult(readForm());
+window.__zedkaRerender=function(){renderDashboard();if(current)renderResult(current);};
+</script>
+
+<script>
+(function(){
+var I18N={"fr": {"Logistics workflow automation": "Automatisation des flux logistiques", "Shipment Tracking": "Suivi d'expéditions", "+ Alerts": "+ alertes", "Sea and land shipments in one place: container/truck status, ETA timeline, delay-risk alerts before the customer asks, and a ready-to-send update in English or Arabic.": "Vos expéditions maritimes et terrestres réunies au même endroit : état du conteneur ou du camion, chronologie d'arrivée, alertes de risque de retard avant même que le client ne demande, et un message prêt à envoyer en anglais ou en arabe.", "🚢 Sea · 🚛 Land": "🚢 Maritime · 🚛 Terrestre", "📦 Shipment captured": "📦 Expédition enregistrée", "Container / truck + route": "Conteneur / camion + itinéraire", "🛰️ Status checked": "🛰️ Statut vérifié", "Stage + current location": "Étape + position actuelle", "⚠️ Delay risk scored": "⚠️ Risque de retard évalué", "ETA, customs, weather, traffic": "Arrivée prévue, douane, météo, circulation", "💬 Customer updated": "💬 Client informé", "Email / WhatsApp EN + AR": "E-mail / WhatsApp EN + AR", "Shipment details": "Détails de l'expédition", "Enter a sea or land shipment, then run the automation.": "Saisissez une expédition maritime ou terrestre, puis lancez l'automatisation.", "Transport mode": "Mode de transport", "🚢 Sea freight": "🚢 Fret maritime", "🚛 Land freight": "🚛 Fret terrestre", "Container number": "Numéro de conteneur", "Truck / plate number": "Camion / numéro d'immatriculation", "Customer": "Client", "Customer email / WhatsApp": "E-mail / WhatsApp du client", "Origin": "Départ", "Destination": "Destination", "Carrier / shipping line": "Transporteur / compagnie maritime", "Cargo": "Marchandise", "Departure date (ETD)": "Date de départ (ETD)", "Arrival date (ETA)": "Date d'arrivée (ETA)", "Current status": "Statut actuel", "Booking confirmed": "Réservation confirmée", "Loaded / picked up": "Chargé / enlevé", "Departed": "Parti", "In transit": "En transit", "Arrived at destination": "Arrivé à destination", "Customs clearance": "Dédouanement", "Out for delivery": "En cours de livraison", "Delivered": "Livré", "Current location": "Position actuelle", "Known delay (hours)": "Retard connu (heures)", "Weight (kg)": "Poids (kg)", "Risk factors": "Facteurs de risque", "Port / terminal congestion": "Congestion du port / terminal", "Customs inspection": "Inspection douanière", "Bad weather": "Mauvais temps", "Traffic / road closure": "Circulation / route fermée", "Missing documents": "Documents manquants", "Equipment / vessel issue": "Problème d'équipement / de navire", "Internal notes": "Notes internes", "Customer needs delivery before month-end stock count.": "Le client doit être livré avant l'inventaire de fin de mois.", "▶ Run automation": "▶ Lancer l'automatisation", "Load sample shipments": "Charger des expéditions d'exemple", "Tracking result": "Résultat du suivi", "Delay alert, timeline and customer update generated automatically.": "Alerte de retard, chronologie et message client générés automatiquement.", "Ready": "Prêt", "Run the automation to score delay risk and draft the customer update.": "Lancez l'automatisation pour évaluer le risque de retard et préparer le message au client.", "English update": "Message en anglais", "Customer update will appear here.": "Le message au client s'affichera ici.", "Copy update": "Copier le message", "Copied ✓": "Copié ✓", "Export shipments CSV": "Exporter les expéditions (CSV)", "Operations dashboard": "Tableau de bord des opérations", "Click a shipment to load it into the tracker. New runs are added automatically.": "Cliquez sur une expédition pour la charger dans l'outil de suivi. Chaque nouveau lancement s'ajoute automatiquement.", "Demo workflow for freight forwarders and transport companies. In production this connects to carrier tracking APIs, GPS/telematics, email/WhatsApp, and a CRM or TMS — so delay alerts go out before customers chase you.": "Flux de démonstration pour transitaires et entreprises de transport. En production, il se connecte aux API de suivi des transporteurs, au GPS/télématique, à l'e-mail/WhatsApp et à un CRM ou TMS — pour que les alertes de retard partent avant que vos clients ne vous relancent.", "Automation workflow": "Flux d'automatisation", "Container loaded": "Conteneur chargé", "Departed origin port": "Parti du port de départ", "In transit at sea": "En mer", "Arrived destination port": "Arrivé au port de destination", "Pickup / loaded on truck": "Enlevé / chargé sur le camion", "Departed origin": "Parti du point de départ", "In transit on road": "Sur la route", "Arrived destination hub": "Arrivé au centre de destination", "Border / customs clearance": "Passage de frontière / dédouanement", "High delay risk": "Risque de retard élevé", "Medium delay risk": "Risque de retard moyen", "On track": "Dans les délais", "Shipment delivered": "Expédition livrée", "No risk factors reported": "Aucun facteur de risque signalé", "In customs clearance": "En cours de dédouanement", "Shipment": "Expédition", "Route": "Itinéraire", "Revised ETA": "Arrivée révisée", "Status": "Statut", "Next action": "Prochaine action", "Alert customer + escalate carrier": "Alerter le client + relancer le transporteur", "Monitor + update customer": "Surveiller + informer le client", "Send routine update": "Envoyer le point habituel", "Completed": "Terminé", "Pending": "À venir", "Current stage": "Étape actuelle", "Total shipments": "Expéditions au total", "🔴 High risk": "🔴 Risque élevé", "Avg. delay": "Retard moyen", "No shipments yet.": "Aucune expédition pour le moment."}, "ar": {"Logistics workflow automation": "الأنظمة الذكية لعمليات الشحن واللوجستيات", "Shipment Tracking": "تتبع الشحنات", "+ Alerts": "+ التنبيهات", "Sea and land shipments in one place: container/truck status, ETA timeline, delay-risk alerts before the customer asks, and a ready-to-send update in English or Arabic.": "شحناتك البحرية والبرية في مكان واحد: حالة الحاوية أو الشاحنة، وخط زمني لموعد الوصول، وتنبيهات بخطر التأخير قبل أن يسأل العميل، ورسالة جاهزة للإرسال بالإنجليزية أو العربية.", "🚢 Sea · 🚛 Land": "🚢 بحري · 🚛 بري", "📦 Shipment captured": "📦 تم تسجيل الشحنة", "Container / truck + route": "الحاوية / الشاحنة + المسار", "🛰️ Status checked": "🛰️ تم التحقق من الحالة", "Stage + current location": "المرحلة + الموقع الحالي", "⚠️ Delay risk scored": "⚠️ تم تقييم خطر التأخير", "ETA, customs, weather, traffic": "موعد الوصول، الجمارك، الطقس، حركة المرور", "💬 Customer updated": "💬 تم إطلاع العميل", "Email / WhatsApp EN + AR": "بريد إلكتروني / واتساب بالإنجليزية والعربية", "Shipment details": "تفاصيل الشحنة", "Enter a sea or land shipment, then run the automation.": "أدخل شحنة بحرية أو برية، ثم فعّل التشغيل التلقائي.", "Transport mode": "وسيلة النقل", "🚢 Sea freight": "🚢 شحن بحري", "🚛 Land freight": "🚛 شحن بري", "Container number": "رقم الحاوية", "Truck / plate number": "الشاحنة / رقم اللوحة", "Customer": "العميل", "Customer email / WhatsApp": "بريد العميل / واتساب", "Origin": "نقطة الانطلاق", "Destination": "الوجهة", "Carrier / shipping line": "الناقل / الخط الملاحي", "Cargo": "البضاعة", "Departure date (ETD)": "تاريخ المغادرة (ETD)", "Arrival date (ETA)": "تاريخ الوصول (ETA)", "Current status": "الحالة الحالية", "Booking confirmed": "تم تأكيد الحجز", "Loaded / picked up": "تم التحميل / الاستلام", "Departed": "غادرت", "In transit": "قيد النقل", "Arrived at destination": "وصلت إلى الوجهة", "Customs clearance": "التخليص الجمركي", "Out for delivery": "خرجت للتسليم", "Delivered": "تم التسليم", "Current location": "الموقع الحالي", "Known delay (hours)": "التأخير المعروف (بالساعات)", "Weight (kg)": "الوزن (كغ)", "Risk factors": "عوامل الخطر", "Port / terminal congestion": "ازدحام الميناء / المحطة", "Customs inspection": "تفتيش جمركي", "Bad weather": "سوء الأحوال الجوية", "Traffic / road closure": "ازدحام / إغلاق الطريق", "Missing documents": "مستندات ناقصة", "Equipment / vessel issue": "مشكلة في المعدات / السفينة", "Internal notes": "ملاحظات داخلية", "Customer needs delivery before month-end stock count.": "يحتاج العميل إلى التسليم قبل جرد نهاية الشهر.", "▶ Run automation": "▶ بدء التشغيل التلقائي", "Load sample shipments": "تحميل شحنات تجريبية", "Tracking result": "نتيجة التتبع", "Delay alert, timeline and customer update generated automatically.": "يُنشأ تنبيه التأخير والخط الزمني ورسالة العميل تلقائياً.", "Ready": "جاهز", "Run the automation to score delay risk and draft the customer update.": "فعّل التشغيل التلقائي لتقييم خطر التأخير وصياغة رسالة العميل.", "English update": "رسالة بالإنجليزية", "Customer update will appear here.": "ستظهر رسالة العميل هنا.", "Copy update": "نسخ الرسالة", "Copied ✓": "تم النسخ ✓", "Export shipments CSV": "تصدير الشحنات (CSV)", "Operations dashboard": "لوحة متابعة العمليات", "Click a shipment to load it into the tracker. New runs are added automatically.": "انقر على أي شحنة لتحميلها في أداة التتبع. وتُضاف كل عملية تشغيل جديدة تلقائياً.", "Demo workflow for freight forwarders and transport companies. In production this connects to carrier tracking APIs, GPS/telematics, email/WhatsApp, and a CRM or TMS — so delay alerts go out before customers chase you.": "سير عمل تجريبي لوكلاء الشحن وشركات النقل. في بيئة العمل الحقيقية يتصل بواجهات تتبع الناقلين وأنظمة GPS والبريد الإلكتروني/واتساب ونظام CRM أو TMS — لتصل تنبيهات التأخير قبل أن يبدأ عملاؤك بالمطالبة بها.", "Automation workflow": "سير عمل التشغيل التلقائي", "Container loaded": "تم تحميل الحاوية", "Departed origin port": "غادرت ميناء الانطلاق", "In transit at sea": "في عرض البحر", "Arrived destination port": "وصلت إلى ميناء الوجهة", "Pickup / loaded on truck": "تم الاستلام / التحميل على الشاحنة", "Departed origin": "غادرت نقطة الانطلاق", "In transit on road": "على الطريق", "Arrived destination hub": "وصلت إلى مركز الوجهة", "Border / customs clearance": "عبور الحدود / التخليص الجمركي", "High delay risk": "خطر تأخير مرتفع", "Medium delay risk": "خطر تأخير متوسط", "On track": "تسير حسب الجدول", "Shipment delivered": "تم تسليم الشحنة", "No risk factors reported": "لم يُبلَّغ عن أي عامل خطر", "In customs clearance": "قيد التخليص الجمركي", "Shipment": "الشحنة", "Route": "المسار", "Revised ETA": "موعد الوصول المعدّل", "Status": "الحالة", "Next action": "الإجراء التالي", "Alert customer + escalate carrier": "تنبيه العميل + التصعيد لدى الناقل", "Monitor + update customer": "المتابعة + إطلاع العميل", "Send routine update": "إرسال التحديث المعتاد", "Completed": "اكتملت", "Pending": "قادمة", "Current stage": "المرحلة الحالية", "Total shipments": "إجمالي الشحنات", "🔴 High risk": "🔴 خطر مرتفع", "Avg. delay": "متوسط التأخير", "No shipments yet.": "لا توجد شحنات بعد."}},PATTERNS=[["^ETA already passed by (\\d+) day\\(s\\) · Known delay of (\\d+) hours · (.+)$", "Arrivée prévue dépassée depuis $1 jour(s) · Retard connu de $2 heures · $3", "تجاوز موعد الوصول المتوقع بـ $1 يوم · تأخير معروف قدره $2 ساعة · $3"],["^ETA already passed by (\\d+) day\\(s\\) · Known delay of (\\d+) hours$", "Arrivée prévue dépassée depuis $1 jour(s) · Retard connu de $2 heures", "تجاوز موعد الوصول المتوقع بـ $1 يوم · تأخير معروف قدره $2 ساعة"],["^ETA in (\\d+) day\\(s\\) but shipment is not yet at destination · Known delay of (\\d+) hours · (.+)$", "Arrivée prévue dans $1 jour(s), mais l'expédition n'est pas encore à destination · Retard connu de $2 heures · $3", "الوصول المتوقع بعد $1 يوم، لكن الشحنة لم تصل بعد إلى الوجهة · تأخير معروف قدره $2 ساعة · $3"],["^ETA in (\\d+) day\\(s\\) but shipment is not yet at destination · Known delay of (\\d+) hours$", "Arrivée prévue dans $1 jour(s), mais l'expédition n'est pas encore à destination · Retard connu de $2 heures", "الوصول المتوقع بعد $1 يوم، لكن الشحنة لم تصل بعد إلى الوجهة · تأخير معروف قدره $2 ساعة"],["^Tight schedule: ETA in (\\d+) day\\(s\\) · Known delay of (\\d+) hours · (.+)$", "Calendrier serré : arrivée prévue dans $1 jour(s) · Retard connu de $2 heures · $3", "جدول ضاغط: الوصول المتوقع بعد $1 يوم · تأخير معروف قدره $2 ساعة · $3"],["^Tight schedule: ETA in (\\d+) day\\(s\\) · Known delay of (\\d+) hours$", "Calendrier serré : arrivée prévue dans $1 jour(s) · Retard connu de $2 heures", "جدول ضاغط: الوصول المتوقع بعد $1 يوم · تأخير معروف قدره $2 ساعة"],["^Known delay of (\\d+) hours · (.+)$", "Retard connu de $1 heures · $2", "تأخير معروف قدره $1 ساعة · $2"], ["^ETA already passed by (\\d+) day\\(s\\) · (.+)$", "Arrivée prévue dépassée depuis $1 jour(s) · $2", "تجاوز موعد الوصول المتوقع بـ $1 يوم · $2"], ["^ETA in (\\d+) day\\(s\\) but shipment is not yet at destination · (.+)$", "Arrivée prévue dans $1 jour(s), mais l'expédition n'est pas encore à destination · $2", "الوصول المتوقع بعد $1 يوم، لكن الشحنة لم تصل بعد إلى الوجهة · $2"], ["^Tight schedule: ETA in (\\d+) day\\(s\\) · (.+)$", "Calendrier serré : arrivée prévue dans $1 jour(s) · $2", "جدول ضاغط: الوصول المتوقع بعد $1 يوم · $2"], ["^(🔴|🟠|🟢) (High delay risk|Medium delay risk|On track) · (\\d+)/100$", "$1 @2 · $3/100", "$1 @2 · $3/100"], ["^Delivered · (\\d+)/100$", "Livré · $1/100", "تم التسليم · $1/100"], ["^ETA already passed by (\\d+) day\\(s\\)$", "Arrivée prévue dépassée depuis $1 jour(s)", "تجاوز موعد الوصول المتوقع بـ $1 يوم"], ["^ETA in (\\d+) day\\(s\\) but shipment is not yet at destination$", "Arrivée prévue dans $1 jour(s), mais l'expédition n'est pas encore à destination", "الوصول المتوقع بعد $1 يوم، لكن الشحنة لم تصل بعد إلى الوجهة"], ["^Tight schedule: ETA in (\\d+) day\\(s\\)$", "Calendrier serré : arrivée prévue dans $1 jour(s)", "جدول ضاغط: الوصول المتوقع بعد $1 يوم"], ["^Known delay of (\\d+) hours$", "Retard connu de $1 heures", "تأخير معروف قدره $1 ساعة"], ["^ETA (.+)$", "Arrivée prévue : $1", "الوصول المتوقع: $1"], ["^(\\d+)h$", "$1 h", "$1 ساعة"]],SUBS=[["Port / terminal congestion", "Congestion du port / terminal", "ازدحام الميناء / المحطة"], ["Customs inspection", "Inspection douanière", "تفتيش جمركي"], ["Bad weather", "Mauvais temps", "سوء الأحوال الجوية"], ["Traffic / road closure", "Circulation / route fermée", "ازدحام / إغلاق الطريق"], ["Missing documents", "Documents manquants", "مستندات ناقصة"], ["Equipment / vessel issue", "Problème d'équipement / de navire", "مشكلة في المعدات / السفينة"], ["In customs clearance", "En cours de dédouanement", "قيد التخليص الجمركي"], ["No risk factors reported", "Aucun facteur de risque signalé", "لم يُبلَّغ عن أي عامل خطر"], ["Shipment delivered", "Expédition livrée", "تم تسليم الشحنة"]],META={"en": {"title": "Shipment Tracking + Alerts — Logistics Automation Demo", "desc": "Sea and land shipment tracking automation: live status timeline, delay-risk alerts, and ready-to-send customer updates in English and Arabic.", "ogTitle": "Shipment Tracking + Alerts — Logistics Automation Demo", "ogDesc": "Sea and land shipment tracking automation: live status timeline, delay-risk alerts, and ready-to-send customer updates in English and Arabic.", "langLabel": "Language"}, "fr": {"title": "Suivi d'expéditions + alertes — Démo d'automatisation logistique", "desc": "Automatisation du suivi d'expéditions maritimes et terrestres : chronologie en direct, alertes de risque de retard et messages clients prêts à envoyer en anglais et en arabe.", "ogTitle": "Suivi d'expéditions + alertes — Démo d'automatisation logistique", "ogDesc": "Suivi maritime et terrestre, alertes de retard et messages clients prêts à envoyer en anglais et en arabe.", "langLabel": "Langue"}, "ar": {"title": "تتبع الشحنات + التنبيهات — عرض الأنظمة اللوجستية الذكية", "desc": "التشغيل التلقائي لتتبع الشحنات البحرية والبرية: خط زمني مباشر للحالة، وتنبيهات بخطر التأخير، ورسائل جاهزة للعملاء بالإنجليزية والعربية.", "ogTitle": "تتبع الشحنات + التنبيهات — عرض الأنظمة اللوجستية الذكية", "ogDesc": "تتبع بحري وبري، وتنبيهات تأخير، ورسائل جاهزة للعملاء بالإنجليزية والعربية.", "langLabel": "اللغة"}},EXCLUDE=["#output"],PLACEHOLDERS={"output": "Customer update will appear here."};
+var cur='en',origMap=new WeakMap(),setMap=new WeakMap(),attrOrig=new WeakMap(),attrEls=[];
+function dict(l){return I18N[l]||{}}
+function sub(l,s){return dict(l)[s]||s}
+function translate(l,key){
+  if(l==='en')return key;
+  var d=dict(l);
+  if(d[key])return d[key];
+  for(var i=0;i<PATTERNS.length;i++){
+    var p=PATTERNS[i],m=key.match(new RegExp(p[0]));
+    if(m){
+      var tpl=(l==='fr'?p[1]:p[2]);
+      var out=tpl.replace(/([@$])(\d)/g,function(_,kind,n){
+        var v=m[+n]||'';
+        return kind==='@'?sub(l,v):v;
+      });
+      return applySubs(l,out);
+    }
+  }
+  return applySubs(l,key);
+}
+function applySubs(l,s){
+  if(l==='en')return s;
+  var out=s;
+  SUBS.forEach(function(pair){var from=pair[0],to=(l==='fr'?pair[1]:pair[2]);if(to&&out.indexOf(from)>-1)out=out.split(from).join(to);});
+  return out;
+}
+function excluded(el){
+  if(!el)return true;
+  if(el.closest('script,style,.lang'))return true;
+  for(var i=0;i<EXCLUDE.length;i++){if(el.closest(EXCLUDE[i]))return true;}
+  return false;
+}
+function applyNode(n){
+  var p=n.parentElement;
+  if(!p||excluded(p))return;
+  var raw=n.nodeValue;
+  if(!raw||!raw.trim())return;
+  var orig;
+  if(origMap.has(n)&&(raw===origMap.get(n)||raw===setMap.get(n))){orig=origMap.get(n);}
+  else{orig=raw;origMap.set(n,orig);}
+  var key=orig.trim().replace(/\s+/g,' ');
+  var lead=orig.match(/^\s*/)[0],tail=orig.match(/\s*$/)[0];
+  var val=lead+translate(cur,key)+tail;
+  if(n.nodeValue!==val)n.nodeValue=val;
+  setMap.set(n,val);
+}
+function applyAttrs(root){
+  var els=(root&&root.querySelectorAll)?root.querySelectorAll('[placeholder],[aria-label],[alt],[title]'):[];
+  var list=[].slice.call(els);
+  if(root&&root.getAttribute&&(root.getAttribute('placeholder')||root.getAttribute('aria-label')||root.getAttribute('alt')))list.push(root);
+  list.forEach(function(el){
+    if(el.closest&&el.closest('.lang'))return;
+    ['placeholder','aria-label','alt','title'].forEach(function(a){
+      var v=el.getAttribute&&el.getAttribute(a);
+      if(!v||!v.trim())return;
+      var store=attrOrig.get(el);
+      if(!store){store={};attrOrig.set(el,store);attrEls.push(el);}
+      if(!(a in store)||(v!==store[a]&&v!==store[a+'__set']))store[a]=v;
+      var nv=translate(cur,store[a].trim().replace(/\s+/g,' '));
+      el.setAttribute(a,nv);store[a+'__set']=nv;
+    });
+  });
+}
+function applyAll(){
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  var nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(applyNode);
+  applyAttrs(document.body);
+  Object.keys(PLACEHOLDERS).forEach(function(id){
+    var el=document.getElementById(id);if(!el)return;
+    var en=PLACEHOLDERS[id];
+    var variants=[en,translate('fr',en),translate('ar',en)];
+    if(variants.indexOf(el.textContent.trim())>-1)el.textContent=translate(cur,en);
+  });
+}
+var observer=new MutationObserver(function(muts){
+  observer.disconnect();
+  muts.forEach(function(m){
+    if(m.type==='characterData')applyNode(m.target);
+    m.addedNodes&&m.addedNodes.forEach(function(n){
+      if(n.nodeType===3)applyNode(n);
+      else if(n.nodeType===1){
+        var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);
+        while(w.nextNode())applyNode(w.currentNode);
+        applyAttrs(n);
+      }
+    });
+  });
+  observe();
+});
+function observe(){observer.observe(document.body,{childList:true,subtree:true,characterData:true});}
+var origTitle=document.title;
+var metaEls={};
+['description','og:title','og:description'].forEach(function(name){
+  var el=document.querySelector('meta[name="'+name+'"],meta[property="'+name+'"]');
+  if(el)metaEls[name]={el:el,orig:el.getAttribute('content')};
+});
+function setLang(l,push){
+  if(['en','fr','ar'].indexOf(l)<0)l='en';
+  cur=l;
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+  observer.disconnect();
+  applyAll();
+  if(typeof window.__zedkaRerender==='function'){try{window.__zedkaRerender();}catch(e){}applyAll();}
+  try{window.dispatchEvent(new Event('resize'));}catch(e){}
+  applyAll();
+  var m=META[l];
+  if(m){
+    document.title=m.title||origTitle;
+    if(metaEls['description']&&m.desc)metaEls['description'].el.setAttribute('content',m.desc);
+    if(metaEls['og:title']&&m.ogTitle)metaEls['og:title'].el.setAttribute('content',m.ogTitle);
+    if(metaEls['og:description']&&m.ogDesc)metaEls['og:description'].el.setAttribute('content',m.ogDesc);
+    var sw=document.querySelector('.lang');if(sw&&m.langLabel)sw.setAttribute('aria-label',m.langLabel);
+  }
+  document.querySelectorAll('.lang button[data-sitelang]').forEach(function(b){
+    b.setAttribute('aria-pressed',b.dataset.sitelang===l?'true':'false');
+  });
+  try{localStorage.setItem('zedkaLang',l);}catch(e){}
+  if(push){try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u);}catch(e){}}
+  observe();
+}
+document.querySelectorAll('option').forEach(function(o){
+  if(!o.hasAttribute('value'))o.setAttribute('value',o.textContent.trim());
+});
+document.querySelectorAll('.lang button[data-sitelang]').forEach(function(b){
+  b.addEventListener('click',function(){setLang(b.dataset.sitelang,true);});
+});
+var start='en';
+try{var q=new URLSearchParams(location.search).get('lang');start=q||localStorage.getItem('zedkaLang')||'en';}catch(e){}
+setLang(start,false);
+})();
 </script>
 </body>
 </html>
