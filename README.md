@@ -1,31 +1,66 @@
-# Shipment Tracking + Alerts — Logistics Automation Demo
+# Shipment Tracking + Alerts
 
-A workflow automation demo for freight forwarders and sea/land transport companies: track container and truck shipments, score delay risk before the customer asks, and generate ready-to-send customer updates in English and Arabic.
+![Cover](cover.jpg)
 
 **Live demo:** https://issamzedka.github.io/shipment-tracking-alerts/
 **Portfolio:** https://issamzedka.github.io/issam-services/
 
-## What it does
+## Problem
 
-- **Sea + land shipment form** — container/truck reference, customer, origin, destination, carrier, cargo, ETD/ETA, status, current location, known delay, weight, and risk factors (port congestion, customs inspection, weather, traffic, missing documents, equipment issues).
-- **Animated automation workflow** — shipment captured → status checked → delay risk scored → customer updated.
-- **Delay-risk scoring (0–100)** — based on ETA pressure, known delay hours, customs stage, and selected risk factors, with clear reasons and a recommended next action (alert + escalate, monitor, or routine update).
-- **Status timeline** — sea stages (booking → loaded → departed → in transit → arrived → customs → out for delivery → delivered) and land stages (booking → pickup/loaded → departed → in transit → arrived hub → border/customs → out for delivery → delivered), with the current stage highlighted.
-- **Revised ETA** — original ETA adjusted by known delay hours.
-- **Customer updates in English and Arabic** — personalised email/WhatsApp-ready message with status, location, revised ETA, and tone matched to risk level. One-click copy, RTL Arabic display.
-- **Operations dashboard** — 5 sample shipments (sea and land), total / high-risk / in-transit / delivered / average-delay stats, click any shipment to load it into the tracker.
-- **CSV export** — `shipment-tracking.csv` with route, dates, status, delay, and risk score for Excel/Sheets/TMS import.
+Customers ask 'where is my order?' all day, and delayed shipments are discovered too late.
 
-## Why transport companies need it
+## Solution
 
-Customers chase freight forwarders for updates when shipments are late. This workflow flips that: the system detects delay risk early, alerts the operations team, and sends the customer a professional update before they complain — fewer calls, fewer surprises, more trust.
+Tracks shipments on a risk timeline and alerts the team and customer when a delivery is at risk.
 
-## Tech
+## Features
 
-Single-file HTML/CSS/JavaScript, no dependencies. Dark-green professional theme, fully responsive for phone and laptop, HTML-escaped user input, light vibration feedback on mobile.
+- Live shipment risk timeline
+- Delay/at-risk alerts
+- Customer status notifications
+- Exception list for the ops team
 
-In production this connects to carrier tracking APIs, GPS/telematics, email/WhatsApp, and a CRM or TMS.
+## How it works
+
+1. Shipment created
+2. Status monitored against ETA
+3. Alert on delay risk
+
+## Tech stack
+
+HTML, CSS, JavaScript (static demo); production: carrier APIs + WhatsApp notifications
+
+## Repository structure
+
+```text
+.
+├── index.html          # Live demo (GitHub Pages entry point)
+├── docs/
+│   ├── architecture.md # System design and data flow
+│   └── setup.md        # Local run + production setup
+├── .gitignore
+└── README.md
+```
+
+## Running locally
+
+No build step. Open `index.html` in a browser, or serve the folder:
+
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+## Production version
+
+This repository is the interactive demo. The production build connects the
+same flow to real systems (store platform, WhatsApp Business API, CRM/Sheets,
+n8n workflows) with the client's own credentials — see
+[docs/setup.md](docs/setup.md). No real customer data or credentials are
+stored in this repository.
 
 ## Author
 
-Issam — AI automation & e-commerce specialist. Portfolio: https://issamzedka.github.io/issam-services/
+**Issam ZedKa — ZedKa Automation**
+AI automation for e-commerce: WhatsApp orders, COD confirmation, automatic
+invoices and fast customer replies for Shopify and WordPress/WooCommerce.
